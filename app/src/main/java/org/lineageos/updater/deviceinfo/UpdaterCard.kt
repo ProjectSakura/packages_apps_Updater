@@ -229,7 +229,7 @@ fun UpdaterCard(
     val markHeight = remember(versionStyle, density) {
         with(density) { (versionStyle.fontSize.toPx() * MARK_X_HEIGHT_RATIO).toDp() }
     }
-    val markWidth = markHeight * MARK_WIDTH_MULTIPLIER
+    val markWidth = markHeight
 
     Card(
         modifier = modifier.fillMaxWidth(),
@@ -255,13 +255,13 @@ fun UpdaterCard(
                         .padding(SettingsDimension.paddingLarge),
                 ) {
                     Image(
-                        painter = painterResource(R.drawable.lineage_mark_tight),
+                        painter = painterResource(R.drawable.sakura_mark),
                         contentDescription = stringResource(R.string.brand_name),
                         modifier = Modifier
                             .width(markWidth)
+                            .height(markWidth)
                             .alignBy { it.measuredHeight },
-                        contentScale = ContentScale.FillWidth,
-                        // Brand guide: "Use white when on dark backgrounds".
+                        contentScale = ContentScale.Fit,
                         colorFilter = ColorFilter.tint(onBrandColor),
                     )
 
